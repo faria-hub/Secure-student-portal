@@ -1,0 +1,679 @@
+{
+  "students": [
+    {
+      "userId": 101,
+      "studentId": "STU-2026-101",
+      "fullName": "James Wilson",
+      "email": "james.wilson@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0101",
+      "address": "456 Oak Avenue, Austin, TX 78701",
+      "degreeProgram": "Computer Science",
+      "semester": "3rd Semester",
+      "cgpa": 3.78,
+      "academicRecords": [
+        {
+          "subject": "Introduction to Programming",
+          "marks": 92,
+          "grade": "A",
+          "semester": "1st"
+        },
+        {
+          "subject": "Data Structures",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Object-Oriented Programming",
+          "marks": 90,
+          "grade": "A",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Discrete Mathematics",
+          "marks": 85,
+          "grade": "B+",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Computer Organization",
+          "marks": 87,
+          "grade": "A-",
+          "semester": "3rd"
+        }
+      ],
+      "privateNotes": "Recommended for academic excellence award."
+    },
+    {
+      "userId": 102,
+      "studentId": "STU-2026-102",
+      "fullName": "Olivia Martin",
+      "email": "olivia.martin@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0102",
+      "address": "789 Maple Street, Seattle, WA 98101",
+      "degreeProgram": "Software Engineering",
+      "semester": "4th Semester",
+      "cgpa": 3.42,
+      "academicRecords": [
+        {
+          "subject": "Software Requirements Engineering",
+          "marks": 78,
+          "grade": "B",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Software Design",
+          "marks": 82,
+          "grade": "B+",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Database Systems",
+          "marks": 80,
+          "grade": "B",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Software Testing",
+          "marks": 85,
+          "grade": "B+",
+          "semester": "4th"
+        },
+        {
+          "subject": "Web Development",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "4th"
+        }
+      ],
+      "privateNotes": "Eligible for partial tuition scholarship."
+    },
+    {
+      "userId": 103,
+      "studentId": "STU-2026-103",
+      "fullName": "Ethan Brown",
+      "email": "ethan.brown@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0103",
+      "address": "321 Pine Road, Denver, CO 80202",
+      "degreeProgram": "Cybersecurity",
+      "semester": "5th Semester",
+      "cgpa": 3.65,
+      "academicRecords": [
+        {
+          "subject": "Network Security",
+          "marks": 86,
+          "grade": "A-",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Ethical Hacking",
+          "marks": 89,
+          "grade": "A-",
+          "semester": "4th"
+        },
+        {
+          "subject": "Digital Forensics",
+          "marks": 84,
+          "grade": "B+",
+          "semester": "4th"
+        },
+        {
+          "subject": "Cryptography",
+          "marks": 90,
+          "grade": "A",
+          "semester": "5th"
+        },
+        {
+          "subject": "Information Security",
+          "marks": 87,
+          "grade": "A-",
+          "semester": "5th"
+        }
+      ],
+      "privateNotes": "Selected for cybersecurity research program."
+    },
+    {
+      "userId": 104,
+      "studentId": "STU-2026-104",
+      "fullName": "Sarah Johnson",
+      "email": "sarah.johnson@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0104",
+      "address": "742 Evergreen Terrace, Springfield, IL 62704",
+      "degreeProgram": "Computer Science",
+      "semester": "3rd Semester",
+      "cgpa": 3.78,
+      "academicRecords": [
+        {
+          "subject": "Data Structures",
+          "marks": 92,
+          "grade": "A",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Database Systems",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Algorithms",
+          "marks": 90,
+          "grade": "A",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Computer Networks",
+          "marks": 87,
+          "grade": "A-",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Operating Systems",
+          "marks": 91,
+          "grade": "A",
+          "semester": "3rd"
+        }
+      ],
+      "privateNotes": "Scholarship application under review."
+    },
+    {
+      "userId": 105,
+      "studentId": "STU-2026-105",
+      "fullName": "Michael Chen",
+      "email": "michael.chen@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0105",
+      "address": "1428 Elm Street, Apartment 5B, Chicago, IL 60614",
+      "degreeProgram": "Information Systems",
+      "semester": "4th Semester",
+      "cgpa": 3.42,
+      "academicRecords": [
+        {
+          "subject": "Information Systems",
+          "marks": 80,
+          "grade": "B",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Business Analytics",
+          "marks": 85,
+          "grade": "B+",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Database Management",
+          "marks": 78,
+          "grade": "B",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Web Technologies",
+          "marks": 82,
+          "grade": "B+",
+          "semester": "4th"
+        },
+        {
+          "subject": "Project Management",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "4th"
+        }
+      ],
+      "privateNotes": "Academic advising session required."
+    },
+    {
+      "userId": 106,
+      "studentId": "STU-2026-106",
+      "fullName": "Emily Rodriguez",
+      "email": "emily.rodriguez@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0106",
+      "address": "221B Baker Street, Boston, MA 02108",
+      "degreeProgram": "Software Engineering",
+      "semester": "5th Semester",
+      "cgpa": 3.91,
+      "academicRecords": [
+        {
+          "subject": "Object-Oriented Programming",
+          "marks": 94,
+          "grade": "A",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Software Design",
+          "marks": 92,
+          "grade": "A",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Algorithms",
+          "marks": 96,
+          "grade": "A+",
+          "semester": "4th"
+        },
+        {
+          "subject": "Software Testing",
+          "marks": 89,
+          "grade": "A-",
+          "semester": "4th"
+        },
+        {
+          "subject": "Software Project Management",
+          "marks": 93,
+          "grade": "A",
+          "semester": "5th"
+        }
+      ],
+      "privateNotes": "Recommended for university merit award."
+    },
+    {
+      "userId": 107,
+      "studentId": "STU-2026-107",
+      "fullName": "Daniel Anderson",
+      "email": "daniel.anderson@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0107",
+      "address": "555 Broadway, New York, NY 10012",
+      "degreeProgram": "Artificial Intelligence",
+      "semester": "2nd Semester",
+      "cgpa": 3.24,
+      "academicRecords": [
+        {
+          "subject": "Python Programming",
+          "marks": 75,
+          "grade": "B",
+          "semester": "1st"
+        },
+        {
+          "subject": "Introduction to AI",
+          "marks": 78,
+          "grade": "B",
+          "semester": "1st"
+        },
+        {
+          "subject": "Data Structures",
+          "marks": 80,
+          "grade": "B",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Statistics",
+          "marks": 76,
+          "grade": "B",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Linear Algebra",
+          "marks": 82,
+          "grade": "B+",
+          "semester": "2nd"
+        }
+      ],
+      "privateNotes": "Assignment resubmission pending."
+    },
+    {
+      "userId": 108,
+      "studentId": "STU-2026-108",
+      "fullName": "Sophia Taylor",
+      "email": "sophia.taylor@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0108",
+      "address": "1200 Pacific Avenue, San Francisco, CA 94109",
+      "degreeProgram": "Data Science",
+      "semester": "6th Semester",
+      "cgpa": 3.87,
+      "academicRecords": [
+        {
+          "subject": "Statistics",
+          "marks": 92,
+          "grade": "A",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Data Visualization",
+          "marks": 90,
+          "grade": "A",
+          "semester": "4th"
+        },
+        {
+          "subject": "Machine Learning",
+          "marks": 94,
+          "grade": "A",
+          "semester": "5th"
+        },
+        {
+          "subject": "Data Mining",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "5th"
+        },
+        {
+          "subject": "Database Systems",
+          "marks": 91,
+          "grade": "A",
+          "semester": "6th"
+        }
+      ],
+      "privateNotes": "Selected for undergraduate research project."
+    },
+    {
+      "userId": 109,
+      "studentId": "STU-2026-109",
+      "fullName": "Noah Thompson",
+      "email": "noah.thompson@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0109",
+      "address": "890 Desert Road, Phoenix, AZ 85001",
+      "degreeProgram": "Cybersecurity",
+      "semester": "3rd Semester",
+      "cgpa": 2.95,
+      "academicRecords": [
+        {
+          "subject": "Introduction to Security",
+          "marks": 68,
+          "grade": "C+",
+          "semester": "1st"
+        },
+        {
+          "subject": "Network Fundamentals",
+          "marks": 72,
+          "grade": "B-",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Programming Basics",
+          "marks": 70,
+          "grade": "B-",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Network Security",
+          "marks": 75,
+          "grade": "B",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Operating Systems",
+          "marks": 78,
+          "grade": "B",
+          "semester": "3rd"
+        }
+      ],
+      "privateNotes": "Academic performance improvement plan required."
+    },
+    {
+      "userId": 110,
+      "studentId": "STU-2026-110",
+      "fullName": "Isabella Clark",
+      "email": "isabella.clark@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0110",
+      "address": "2500 Lake Shore Drive, Miami, FL 33101",
+      "degreeProgram": "Computer Science",
+      "semester": "7th Semester",
+      "cgpa": 3.56,
+      "academicRecords": [
+        {
+          "subject": "Algorithms",
+          "marks": 85,
+          "grade": "B+",
+          "semester": "4th"
+        },
+        {
+          "subject": "Computer Graphics",
+          "marks": 82,
+          "grade": "B+",
+          "semester": "5th"
+        },
+        {
+          "subject": "Artificial Intelligence",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "6th"
+        },
+        {
+          "subject": "Mobile App Development",
+          "marks": 84,
+          "grade": "B+",
+          "semester": "6th"
+        },
+        {
+          "subject": "Distributed Systems",
+          "marks": 86,
+          "grade": "A-",
+          "semester": "7th"
+        }
+      ],
+      "privateNotes": "Final-year project proposal approved."
+    },
+    {
+      "userId": 111,
+      "studentId": "STU-2026-111",
+      "fullName": "Lucas Walker",
+      "email": "lucas.walker@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0111",
+      "address": "3700 Mountain View, Portland, OR 97201",
+      "degreeProgram": "Software Engineering",
+      "semester": "4th Semester",
+      "cgpa": 3.12,
+      "academicRecords": [
+        {
+          "subject": "Programming Fundamentals",
+          "marks": 72,
+          "grade": "B-",
+          "semester": "1st"
+        },
+        {
+          "subject": "Software Requirements",
+          "marks": 75,
+          "grade": "B",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Data Structures",
+          "marks": 78,
+          "grade": "B",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Database Design",
+          "marks": 80,
+          "grade": "B",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Web Development",
+          "marks": 82,
+          "grade": "B+",
+          "semester": "4th"
+        }
+      ],
+      "privateNotes": "Attendance improvement required."
+    },
+    {
+      "userId": 112,
+      "studentId": "STU-2026-112",
+      "fullName": "Mia Robinson",
+      "email": "mia.robinson@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0112",
+      "address": "4100 Riverside Drive, Nashville, TN 37201",
+      "degreeProgram": "Information Technology",
+      "semester": "2nd Semester",
+      "cgpa": 3.68,
+      "academicRecords": [
+        {
+          "subject": "IT Fundamentals",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "1st"
+        },
+        {
+          "subject": "Computer Networks",
+          "marks": 85,
+          "grade": "B+",
+          "semester": "1st"
+        },
+        {
+          "subject": "Database Management",
+          "marks": 90,
+          "grade": "A",
+          "semester": "2nd"
+        },
+        {
+          "subject": "Web Technologies",
+          "marks": 86,
+          "grade": "A-",
+          "semester": "2nd"
+        },
+        {
+          "subject": "IT Infrastructure",
+          "marks": 87,
+          "grade": "A-",
+          "semester": "2nd"
+        }
+      ],
+      "privateNotes": "Recommended for peer mentoring program."
+    },
+    {
+      "userId": 113,
+      "studentId": "STU-2026-113",
+      "fullName": "Benjamin Lewis",
+      "email": "benjamin.lewis@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0113",
+      "address": "5600 Highland Avenue, Philadelphia, PA 19101",
+      "degreeProgram": "Artificial Intelligence",
+      "semester": "5th Semester",
+      "cgpa": 3.82,
+      "academicRecords": [
+        {
+          "subject": "Machine Learning",
+          "marks": 92,
+          "grade": "A",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Neural Networks",
+          "marks": 89,
+          "grade": "A-",
+          "semester": "4th"
+        },
+        {
+          "subject": "Natural Language Processing",
+          "marks": 90,
+          "grade": "A",
+          "semester": "4th"
+        },
+        {
+          "subject": "Computer Vision",
+          "marks": 88,
+          "grade": "A-",
+          "semester": "5th"
+        },
+        {
+          "subject": "AI Ethics",
+          "marks": 91,
+          "grade": "A",
+          "semester": "5th"
+        }
+      ],
+      "privateNotes": "Research internship application approved."
+    },
+    {
+      "userId": 114,
+      "studentId": "STU-2026-114",
+      "fullName": "Amelia Scott",
+      "email": "amelia.scott@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0114",
+      "address": "6800 Sunset Boulevard, Los Angeles, CA 90028",
+      "degreeProgram": "Data Science",
+      "semester": "6th Semester",
+      "cgpa": 3.49,
+      "academicRecords": [
+        {
+          "subject": "Statistics",
+          "marks": 82,
+          "grade": "B+",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Python Programming",
+          "marks": 85,
+          "grade": "B+",
+          "semester": "3rd"
+        },
+        {
+          "subject": "Data Visualization",
+          "marks": 80,
+          "grade": "B",
+          "semester": "4th"
+        },
+        {
+          "subject": "Machine Learning",
+          "marks": 87,
+          "grade": "A-",
+          "semester": "5th"
+        },
+        {
+          "subject": "Big Data Analytics",
+          "marks": 83,
+          "grade": "B+",
+          "semester": "6th"
+        }
+      ],
+      "privateNotes": "Academic transcript verification pending."
+    },
+    {
+      "userId": 115,
+      "studentId": "STU-2026-115",
+      "fullName": "Alexander Hall",
+      "email": "alexander.hall@example.com",
+      "password": "$2a$10$AeL35.iO0wRDbpNx3lkFleygjN0pIqyKj.07UQH4DphL7.88hLthK",
+      "phone": "+1-202-555-0115",
+      "address": "7900 University Boulevard, Ann Arbor, MI 48109",
+      "degreeProgram": "Computer Science",
+      "semester": "8th Semester",
+      "cgpa": 3.94,
+      "academicRecords": [
+        {
+          "subject": "Advanced Algorithms",
+          "marks": 95,
+          "grade": "A+",
+          "semester": "6th"
+        },
+        {
+          "subject": "Compiler Design",
+          "marks": 93,
+          "grade": "A",
+          "semester": "6th"
+        },
+        {
+          "subject": "Distributed Systems",
+          "marks": 94,
+          "grade": "A",
+          "semester": "7th"
+        },
+        {
+          "subject": "Cloud Computing",
+          "marks": 96,
+          "grade": "A+",
+          "semester": "7th"
+        },
+        {
+          "subject": "Advanced Security",
+          "marks": 92,
+          "grade": "A",
+          "semester": "8th"
+        }
+      ],
+      "privateNotes": "Graduation clearance under review."
+    }
+  ]
+}

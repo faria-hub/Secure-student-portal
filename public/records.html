@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Records - StudentVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎓 StudentVault</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="records.html" class="nav-item active">Academic Records</a>
+            </nav>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </aside>
+        
+        <main class="content">
+            <div class="warning-banner">
+                ⚠️ Intentionally Vulnerable — Local Security Testing Lab
+            </div>
+            
+            <header class="page-header">
+                <h1>Academic Records</h1>
+                <p>Course history and performance</p>
+            </header>
+            
+            <div class="records-section">
+                <div class="card">
+                    <h3>Student Overview</h3>
+                    <div class="overview-grid">
+                        <div>
+                            <span class="label">Student:</span>
+                            <span id="studentName">-</span>
+                        </div>
+                        <div>
+                            <span class="label">Program:</span>
+                            <span id="degreeProgram">-</span>
+                        </div>
+                        <div>
+                            <span class="label">Semester:</span>
+                            <span id="semester">-</span>
+                        </div>
+                        <div>
+                            <span class="label">CGPA:</span>
+                            <span id="cgpa" class="cgpa-value">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Course Records</h3>
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Semester</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsTable">
+                            <tr>
+                                <td colspan="4" class="loading">Loading records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card">
+                    <h3>Private Academic Notes</h3>
+                    <div id="privateNotes" class="private-notes">Loading...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Get userId from URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const userIdFromUrl = urlParams.get('userId');
+        
+        // Client-side only authentication check (vulnerable)
+        const token = localStorage.getItem('token');
+        
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+        
+        // If no userId in URL, redirect to login
+        if (!userIdFromUrl) {
+            window.location.href = 'login.html';
+        }
+        
+        // Update navigation links to preserve userId
+        document.querySelectorAll('.nav-item').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && !href.includes('?')) {
+                link.setAttribute('href', `${href}?userId=${userIdFromUrl}`);
+            }
+        });
+        
+        // Load academic records
+        async function loadRecords() {
+            try {
+                // Vulnerable: No token sent, userId from URL parameter
+                const response = await fetch(`/api/records?userId=${userIdFromUrl}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const records = data.records;
+                    
+                    // Update overview
+                    document.getElementById('studentName').textContent = records.fullName;
+                    document.getElementById('degreeProgram').textContent = records.degreeProgram;
+                    document.getElementById('semester').textContent = records.semester;
+                    document.getElementById('cgpa').textContent = records.cgpa;
+                    
+                    // Populate records table
+                    const tableBody = document.getElementById('recordsTable');
+                    tableBody.innerHTML = '';
+                    
+                    records.academicRecords.forEach(record => {
+                        const row = `
+                            <tr>
+                                <td>${record.subject}</td>
+                                <td>${record.semester}</td>
+                                <td>${record.marks}</td>
+                                <td><span class="grade-badge grade-${record.grade.charAt(0)}">${record.grade}</span></td>
+                            </tr>
+                        `;
+                        tableBody.innerHTML += row;
+                    });
+                    
+                    // Display private notes (should be restricted!)
+                    document.getElementById('privateNotes').textContent = records.privateNotes;
+                } else {
+                    // Handle invalid userId
+                    document.getElementById('studentName').textContent = 'User not found';
+                }
+            } catch (error) {
+                console.error('Error loading records:', error);
+            }
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+        
+        loadRecords();
+    </script>
+</body>
+</html>

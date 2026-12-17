@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - StudentVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="warning-banner">
+                ⚠️ Intentionally Vulnerable — Local Security Testing Lab
+            </div>
+            
+            <h1>🎓 StudentVault</h1>
+            <p class="subtitle">Student Portal Login</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="student@studentvault.edu"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+                
+                <div id="errorMessage" class="error-message"></div>
+                
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            
+            <div class="demo-info">
+                <strong>Demo Accounts (Password: demo123):</strong>
+                <ul>
+                    <li>james.wilson@example.com (ID: 101)</li>
+                    <li>sarah.johnson@example.com (ID: 104)</li>
+                    <li>sophia.taylor@example.com (ID: 108)</li>
+                    <li>benjamin.lewis@example.com (ID: 113)</li>
+                    <li>alexander.hall@example.com (ID: 115)</li>
+                </ul>
+                <p><small>Total: 15 student accounts (IDs 101-115)</small></p>
+            </div>
+        </div>
+        
+        <!-- Public Student Verification Section -->
+        <div class="verify-box">
+            <h2>🔍 Public Student Verification</h2>
+            <p>Verify student enrollment status</p>
+            
+            <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input 
+                    type="text" 
+                    id="studentId" 
+                    placeholder="Enter student ID (e.g., 104)"
+                >
+            </div>
+            
+            <button onclick="verifyStudent()" class="btn-secondary">Verify Student</button>
+            
+            <div id="verifyResult"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if already logged in
+        if (localStorage.getItem('token')) {
+            const userId = localStorage.getItem('userId');
+            window.location.href = `dashboard.html?userId=${userId}`;
+        }
+        
+        // Handle login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+            
+            errorMsg.textContent = '';
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Store JWT in localStorage (vulnerable)
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('userId', data.user.userId);
+                    localStorage.setItem('userName', data.user.fullName);
+                    
+                    // Redirect with userId in URL for IDOR testing
+                    window.location.href = `dashboard.html?userId=${data.user.userId}`;
+                } else {
+                    errorMsg.textContent = data.message;
+                }
+            } catch (error) {
+                errorMsg.textContent = 'Login failed. Please try again.';
+            }
+        });
+        
+        // Public student verification (no authentication required)
+        async function verifyStudent() {
+            const studentId = document.getElementById('studentId').value;
+            const resultDiv = document.getElementById('verifyResult');
+            
+            if (!studentId) {
+                resultDiv.innerHTML = '<p class="error">Please enter a student ID</p>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/verify?studentId=${studentId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="verify-success">
+                            <h3>✓ Student Verified</h3>
+                            <p><strong>ID:</strong> ${data.student.studentId}</p>
+                            <p><strong>Name:</strong> ${data.student.fullName}</p>
+                            <p><strong>Email:</strong> ${data.student.email}</p>
+                            <p><strong>Phone:</strong> ${data.student.phone}</p>
+                            <p><strong>Program:</strong> ${data.student.degreeProgram}</p>
+                            <p><strong>Semester:</strong> ${data.student.semester}</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<p class="error">${data.message}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="error">Verification failed</p>';
+            }
+        }
+    </script>
+</body>
+</html>

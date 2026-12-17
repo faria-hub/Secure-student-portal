@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - StudentVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎓 StudentVault</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="profile.html" class="nav-item active">Profile</a>
+                <a href="records.html" class="nav-item">Academic Records</a>
+            </nav>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </aside>
+        
+        <main class="content">
+            <div class="warning-banner">
+                ⚠️ Intentionally Vulnerable — Local Security Testing Lab
+            </div>
+            
+            <header class="page-header">
+                <h1>Student Profile</h1>
+                <p>Personal information and details</p>
+            </header>
+            
+            <div class="profile-section">
+                <div class="card profile-card">
+                    <h3>Personal Information</h3>
+                    
+                    <div class="profile-field">
+                        <label>Student ID</label>
+                        <div class="field-value" id="studentId">-</div>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label>Full Name</label>
+                        <div class="field-value" id="fullName">-</div>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label>Email Address</label>
+                        <div class="field-value" id="email">-</div>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label>Phone Number</label>
+                        <div class="field-value" id="phone">-</div>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label>Address</label>
+                        <div class="field-value" id="address">-</div>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label>Degree Program</label>
+                        <div class="field-value" id="degreeProgram">-</div>
+                    </div>
+                    
+                    <div class="profile-field">
+                        <label>Current Semester</label>
+                        <div class="field-value" id="semester">-</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Get userId from URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const userIdFromUrl = urlParams.get('userId');
+        
+        // Client-side only authentication check (vulnerable)
+        const token = localStorage.getItem('token');
+        
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+        
+        // If no userId in URL, redirect to login
+        if (!userIdFromUrl) {
+            window.location.href = 'login.html';
+        }
+        
+        // Update navigation links to preserve userId
+        document.querySelectorAll('.nav-item').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && !href.includes('?')) {
+                link.setAttribute('href', `${href}?userId=${userIdFromUrl}`);
+            }
+        });
+        
+        // Load profile data
+        async function loadProfile() {
+            try {
+                // Vulnerable: No token sent, userId from URL parameter
+                const response = await fetch(`/api/profile?userId=${userIdFromUrl}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const profile = data.profile;
+                    
+                    document.getElementById('studentId').textContent = profile.studentId;
+                    document.getElementById('fullName').textContent = profile.fullName;
+                    document.getElementById('email').textContent = profile.email;
+                    document.getElementById('phone').textContent = profile.phone;
+                    document.getElementById('address').textContent = profile.address;
+                    document.getElementById('degreeProgram').textContent = profile.degreeProgram;
+                    document.getElementById('semester').textContent = profile.semester;
+                } else {
+                    // Handle invalid userId
+                    document.getElementById('fullName').textContent = 'User not found';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+        
+        loadProfile();
+    </script>
+</body>
+</html>

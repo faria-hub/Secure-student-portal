@@ -1,0 +1,7 @@
+node_modules/
+.node-runtime/
+status.txt
+server-check.txt
+startup.log
+*.log
+.DS_Store

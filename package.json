@@ -1,0 +1,17 @@
+{
+  "name": "studentvault-vulnerable",
+  "version": "1.0.0",
+  "description": "Intentionally Vulnerable Student Portal - Security Testing Lab",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["security", "testing", "vulnerable", "education"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3"
+  }
+}

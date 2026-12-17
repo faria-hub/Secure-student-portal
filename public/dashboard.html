@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - StudentVault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎓 StudentVault</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item active">Dashboard</a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="records.html" class="nav-item">Academic Records</a>
+            </nav>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </aside>
+        
+        <main class="content">
+            <div class="warning-banner">
+                ⚠️ Intentionally Vulnerable — Local Security Testing Lab
+            </div>
+            
+            <header class="page-header">
+                <h1>Dashboard</h1>
+                <p id="welcomeMessage">Loading...</p>
+            </header>
+            
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Student Information</h3>
+                    <div class="info-row">
+                        <span class="label">Name:</span>
+                        <span id="studentName">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Student ID:</span>
+                        <span id="studentId">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">User ID:</span>
+                        <span id="userId">-</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Academic Information</h3>
+                    <div class="info-row">
+                        <span class="label">Degree Program:</span>
+                        <span id="degreeProgram">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Current Semester:</span>
+                        <span id="semester">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">CGPA:</span>
+                        <span id="cgpa" class="cgpa-value">-</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Contact Information</h3>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span id="email">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Phone:</span>
+                        <span id="phone">-</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Get userId from URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const userIdFromUrl = urlParams.get('userId');
+        
+        // Client-side only authentication check (vulnerable)
+        const token = localStorage.getItem('token');
+        
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+        
+        // If no userId in URL, redirect to login
+        if (!userIdFromUrl) {
+            window.location.href = 'login.html';
+        }
+        
+        // Update navigation links to preserve userId
+        document.querySelectorAll('.nav-item').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && !href.includes('?')) {
+                link.setAttribute('href', `${href}?userId=${userIdFromUrl}`);
+            }
+        });
+        
+        // Load dashboard data
+        async function loadDashboard() {
+            try {
+                // Vulnerable: No token sent, userId from URL parameter
+                const response = await fetch(`/api/profile?userId=${userIdFromUrl}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const profile = data.profile;
+                    
+                    document.getElementById('welcomeMessage').textContent = 
+                        `Welcome back, ${profile.fullName}!`;
+                    document.getElementById('studentName').textContent = profile.fullName;
+                    document.getElementById('studentId').textContent = profile.studentId;
+                    document.getElementById('userId').textContent = profile.userId;
+                    document.getElementById('degreeProgram').textContent = profile.degreeProgram;
+                    document.getElementById('semester').textContent = profile.semester;
+                    document.getElementById('cgpa').textContent = profile.cgpa;
+                    document.getElementById('email').textContent = profile.email;
+                    document.getElementById('phone').textContent = profile.phone;
+                } else {
+                    // Handle invalid userId
+                    document.getElementById('welcomeMessage').textContent = 'User not found';
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+        
+        loadDashboard();
+    </script>
+</body>
+</html>

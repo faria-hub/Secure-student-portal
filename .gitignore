@@ -5,3 +5,5 @@ server-check.txt
 startup.log
 *.log
 .DS_Store
+git-commit-log.txt
+git-identity.txt
